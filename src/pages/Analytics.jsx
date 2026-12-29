@@ -39,6 +39,7 @@ export default function Analytics() {
   if (loading || error || !analytics) {
     return (
       <DashboardLayout>
+        <h1 className="mb-6 text-3xl font-bold text-foreground">Your Career Analytics</h1>
         <div className="mx-auto flex min-h-64 max-w-2xl items-center justify-center p-6 text-center">
           {loading ? (
             <p role="status" className="text-muted-foreground">Loading your analytics…</p>

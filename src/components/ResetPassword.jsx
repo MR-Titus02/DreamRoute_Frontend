@@ -4,6 +4,7 @@ import { useParams, useNavigate } from "react-router-dom";
 import api from "../api/axios";
 import BackButton from "./BackButton";
 import ThemeToggle from "./ThemeToggle";
+import SkipToMain from "./SkipToMain";
 
 function ResetPassword() {
   const { token } = useParams();
@@ -32,7 +33,9 @@ function ResetPassword() {
   };
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-background text-foreground px-4 py-20 relative">
+    <>
+    <SkipToMain />
+    <main id="main-content" tabIndex="-1" className="min-h-screen flex items-center justify-center bg-background text-foreground px-4 py-20 relative">
       {/* Back Button top-left */}
       <div className="absolute top-4 left-4 z-10">
         <BackButton to="/login" label="Back" />
@@ -45,11 +48,12 @@ function ResetPassword() {
         onSubmit={handleSubmit}
         className="max-w-md w-full p-6 rounded-lg bg-card border border-border shadow-xl"
       >
-        <h2 className="text-2xl font-bold mb-4 text-center">Reset Password</h2>
+        <h1 className="text-2xl font-bold mb-4 text-center">Reset Password</h1>
 
         <label htmlFor="reset-password" className="sr-only">New password</label>
         <input
           id="reset-password"
+          name="password"
           type="password"
           value={password}
           onChange={(e) => setPassword(e.target.value)}
@@ -72,7 +76,8 @@ function ResetPassword() {
         )}
         {error && <p role="alert" className="text-error mt-3 text-center">{error}</p>}
       </form>
-    </div>
+    </main>
+    </>
   );
 }
 

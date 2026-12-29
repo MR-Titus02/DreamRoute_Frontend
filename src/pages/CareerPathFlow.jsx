@@ -231,6 +231,9 @@ export default function CareerRoadmapReactFlow() {
     <DashboardLayout>
       <div className="min-h-screen bg-background p-4 text-foreground sm:p-6">
         <div className="max-w-6xl mx-auto">
+          <h1 className="mb-2 text-center text-3xl font-bold text-foreground sm:text-4xl">
+            Career path{career ? `: ${career}` : ""}
+          </h1>
           {loading ? (
             <div role="status" className="flex h-[300px] flex-col items-center justify-center space-y-4 text-muted-foreground">
               <LoaderCircle className="h-10 w-10 animate-spin text-primary" />
@@ -249,9 +252,6 @@ export default function CareerRoadmapReactFlow() {
           ) : (
             <>
               <div ref={printRef}>
-                <h1 className="mb-2 text-center text-3xl font-bold text-foreground sm:text-4xl">
-                  Career path: <span className="text-primary">{career || "Not available"}</span>
-                </h1>
                 <p className="mb-6 text-center text-sm text-muted-foreground">
                   Interactive visualization of your career progression
                 </p>

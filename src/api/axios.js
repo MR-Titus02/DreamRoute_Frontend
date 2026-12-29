@@ -19,4 +19,6 @@ api.interceptors.request.use(
 );
 
 export { API_BASE_URL };
+export const getOAuthUrl = (provider) =>
+  api.getUri({ url: `/auth/${provider}` });
 export default api;

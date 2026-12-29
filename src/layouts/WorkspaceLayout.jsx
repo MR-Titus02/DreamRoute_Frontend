@@ -15,6 +15,7 @@ import Logo from "@/assets/logo.png";
 import { useAuth } from "@/context/AuthContext";
 import ChatBot from "@/components/ChatBot";
 import ThemeToggle from "@/components/ThemeToggle";
+import SkipToMain from "@/components/SkipToMain";
 import { Button } from "@/components/ui/button";
 import {
   DropdownMenu,
@@ -145,6 +146,7 @@ export default function WorkspaceLayout({ children, role }) {
 
   return (
     <SidebarProvider className="min-h-svh bg-background text-foreground">
+      <SkipToMain />
       <Sidebar
         side="left"
         variant="sidebar"
@@ -266,7 +268,11 @@ export default function WorkspaceLayout({ children, role }) {
           </div>
         </header>
 
-        <main className="min-w-0 flex-1 bg-background p-4 sm:p-6 lg:p-8">
+        <main
+          id="main-content"
+          tabIndex="-1"
+          className="min-w-0 flex-1 scroll-mt-20 bg-background p-4 sm:p-6 lg:p-8"
+        >
           {children}
         </main>
 

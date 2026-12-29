@@ -2,6 +2,7 @@
 import { useEffect } from "react";
 import { useNavigate, useLocation } from "react-router-dom";
 import { useAuth } from "@/context/AuthContext";
+import SkipToMain from "@/components/SkipToMain";
 
 function OAuthRedirect() {
   const navigate = useNavigate();
@@ -33,9 +34,12 @@ function OAuthRedirect() {
   }, [location.search, login, navigate]);
 
   return (
-    <div role="status" className="min-h-screen bg-background px-4 py-10 text-center text-foreground">
-      Signing in via Google…
-    </div>
+    <>
+      <SkipToMain />
+      <main id="main-content" tabIndex="-1" className="flex min-h-screen items-center justify-center bg-background px-4 py-10 text-center text-foreground">
+        <p role="status">Signing in via Google…</p>
+      </main>
+    </>
   );
 }
 

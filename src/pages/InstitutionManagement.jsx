@@ -220,13 +220,14 @@ export default function InstitutionManagement() {
       )}
 
       {/* Institution Management UI */}
-      <Card className="mb-6 bg-[#3B4758] text-white">
+      <Card className="mb-6 bg-card text-card-foreground">
         <CardHeader>
-          <CardTitle className="flex justify-between items-center text-white">
+          <CardTitle className="flex flex-col justify-between gap-3 text-foreground sm:flex-row sm:items-center">
             <span>Institutions</span>
             <Input
+              aria-label="Search institutions"
               placeholder="Search institution..."
-              className="w-64 bg-[#1E293B] text-white border-gray-500"
+              className="w-full border-input bg-background text-foreground sm:w-64"
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
             />
@@ -235,15 +236,15 @@ export default function InstitutionManagement() {
         <CardContent>
           <div className="mb-4 flex flex-wrap gap-2">
             <Select onValueChange={setSelectedUserEmail}>
-              <SelectTrigger className="bg-[#1E293B] text-white border-gray-500 w-64">
+              <SelectTrigger aria-label="Select institution user email" className="w-full border-input bg-background text-foreground sm:w-64">
                 <SelectValue placeholder="Select User Email" />
               </SelectTrigger>
-              <SelectContent className="bg-[#1E293B] text-white border-gray-500">
+              <SelectContent className="border-border bg-popover text-popover-foreground">
                 {userEmails.map((user) => (
                   <SelectItem
                     key={user.id}
                     value={user.email}
-                    className="text-white hover:bg-[#334155] focus:bg-[#334155] cursor-pointer"
+                    className="cursor-pointer"
                   >
                     {user.email}
                   </SelectItem>
@@ -251,10 +252,11 @@ export default function InstitutionManagement() {
               </SelectContent>
             </Select>
             <Input
+              aria-label="New institution name"
               placeholder="Institution Name"
               value={newInstitutionName}
               onChange={(e) => setNewInstitutionName(e.target.value)}
-              className="bg-[#1E293B] text-white border-gray-500"
+              className="border-input bg-background text-foreground"
             />
             <Button onClick={handleAddInstitution} disabled={isWorking}>Add Institution</Button>
           </div>
@@ -266,13 +268,13 @@ export default function InstitutionManagement() {
             {filteredInstitutions.map((institution) => (
               <li
                 key={institution.id}
-                className="flex justify-between border-b border-gray-600 pb-2"
+                className="flex flex-col justify-between gap-3 border-b border-border pb-3 sm:flex-row sm:items-center"
               >
                 <div>
-                  <p className="font-semibold text-white">{institution.name}</p>
-                  <p className="text-sm text-gray-200">{institution.email}</p>
+                  <p className="font-semibold text-foreground">{institution.name}</p>
+                  <p className="text-sm text-muted-foreground">{institution.email}</p>
                 </div>
-                <div className="space-x-2">
+                <div className="flex flex-wrap gap-2">
                   <Button
                     variant="outline"
                     onClick={() => fetchInstitutionCourses(institution.id)}
@@ -284,7 +286,6 @@ export default function InstitutionManagement() {
                     variant="destructive"
                     onClick={() => handleDeleteInstitution(institution.id)}
                     disabled={isWorking}
-                    className="bg-gradient-to-r from-red-600 to-red-800 text-white px-4 py-2 rounded-lg shadow-md hover:from-red-700 hover:to-red-900 transition duration-200"
                   >
                     Delete
                   </Button>
@@ -297,18 +298,18 @@ export default function InstitutionManagement() {
 
       {/* Courses by Selected Institution */}
       {selectedInstitutionId && (
-        <Card className="bg-[#3B4758] text-white">
+        <Card className="bg-card text-card-foreground">
           <CardHeader>
-            <CardTitle className="text-white">Courses by Institution</CardTitle>
+            <CardTitle className="text-foreground">Courses by Institution</CardTitle>
           </CardHeader>
           <CardContent>
             {courses.length === 0 ? (
-              <p className="text-gray-300">No courses found for this institution.</p>
+              <p className="text-muted-foreground">No courses found for this institution.</p>
             ) : (
               <div className="overflow-x-auto">
               <table className="w-full min-w-[700px] text-left">
                 <thead>
-                  <tr className="text-gray-200">
+                  <tr className="text-muted-foreground">
                     <th className="py-2">Title</th>
                     <th>Description</th>
                     <th>Status</th>
@@ -317,10 +318,10 @@ export default function InstitutionManagement() {
                 </thead>
                 <tbody>
                   {courses.map((course) => (
-                    <tr key={course.id} className="border-t border-gray-600">
-                      <td className="py-2 font-medium text-white">{course.title}</td>
-                      <td className="text-sm text-gray-200">{course.description}</td>
-                      <td className="text-white">{course.status}</td>
+                    <tr key={course.id} className="border-t border-border">
+                      <td className="py-2 font-medium text-foreground">{course.title}</td>
+                      <td className="text-sm text-muted-foreground">{course.description}</td>
+                      <td className="text-foreground">{course.status}</td>
                       <td className="space-x-2">
                         <Button
                           onClick={() => handleCourseStatus(course.id, "approved")}
@@ -353,18 +354,18 @@ export default function InstitutionManagement() {
       )}
 
       {/* Institution Requests */}
-      <Card className="mt-6 bg-[#3B4758] text-white">
+      <Card className="mt-6 bg-card text-card-foreground">
         <CardHeader>
-          <CardTitle className="text-white">Pending Institution Requests</CardTitle>
+          <CardTitle className="text-foreground">Pending Institution Requests</CardTitle>
         </CardHeader>
         <CardContent>
           {requests.filter((r) => r.status === "pending").length === 0 ? (
-            <p className="text-gray-300">No pending requests.</p>
+            <p className="text-muted-foreground">No pending requests.</p>
           ) : (
             <div className="overflow-x-auto">
             <table className="w-full min-w-[760px] text-left">
               <thead>
-                <tr className="text-gray-200 border-b border-gray-600">
+                <tr className="text-muted-foreground border-b border-border">
                   <th className="py-2">Name</th>
                   <th>Email</th>
                   <th>Description</th>
@@ -376,16 +377,16 @@ export default function InstitutionManagement() {
                 {requests
                   .filter((r) => r.status === "pending")
                   .map((req) => (
-                    <tr key={req.id} className="border-t border-gray-600">
-                      <td className="py-2 text-white">{req.name}</td>
-                      <td className="text-sm text-gray-200">{req.email}</td>
-                      <td className="text-sm text-gray-300">{req.description}</td>
-                      <td className="text-sm text-gray-300">{req.address}</td>
+                    <tr key={req.id} className="border-t border-border">
+                      <td className="py-2 text-foreground">{req.name}</td>
+                      <td className="text-sm text-muted-foreground">{req.email}</td>
+                      <td className="text-sm text-muted-foreground">{req.description}</td>
+                      <td className="text-sm text-muted-foreground">{req.address}</td>
                       <td className="space-x-2">
                         <Button
                           onClick={() => handleApproveRequest(req.id)}
                           disabled={isWorking}
-                          className="bg-green-600 hover:bg-green-700 text-white px-4 py-1"
+                          className="bg-success text-white hover:bg-success/90"
                         >
                           Approve
                         </Button>

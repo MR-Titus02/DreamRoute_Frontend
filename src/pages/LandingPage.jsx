@@ -12,6 +12,7 @@ import {
 import api from "@/api/axios";
 import Logo from "@/assets/logo.png";
 import ThemeToggle from "@/components/ThemeToggle";
+import SkipToMain from "@/components/SkipToMain";
 
 const productSteps = [
   {
@@ -93,6 +94,7 @@ export default function LandingPage() {
 
   return (
     <div className="min-h-screen overflow-x-hidden bg-background text-foreground">
+      <SkipToMain />
       <header className="sticky top-0 z-30 border-b border-border bg-card/95 backdrop-blur-sm">
         <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
           <Link
@@ -162,7 +164,7 @@ export default function LandingPage() {
         </nav>
       </header>
 
-      <main>
+      <main id="main-content" tabIndex="-1" className="scroll-mt-20">
         <section className="relative isolate overflow-hidden border-b border-border bg-card">
           <div
             aria-hidden="true"

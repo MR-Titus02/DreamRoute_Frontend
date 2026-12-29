@@ -4,7 +4,7 @@
 
 1. Install dependencies with `npm install`.
 2. Copy `.env.example` to `.env`.
-3. Set `VITE_API_URL` to the backend API base URL, including its path prefix (for example, `http://localhost:5001/api`).
+3. Set `VITE_API_URL` to the backend API base URL, including its path prefix (for example, `http://localhost:5000/api`).
 4. Set the Stripe public key for the Stripe environment in use.
 5. Start the app with `npm run dev`.
 

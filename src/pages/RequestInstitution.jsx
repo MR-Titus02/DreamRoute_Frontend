@@ -5,6 +5,7 @@ import api from "@/api/axios";
 import { useAuth } from "@/context/AuthContext";
 import BackButton from "@/components/BackButton"; 
 import ThemeToggle from "@/components/ThemeToggle";
+import SkipToMain from "@/components/SkipToMain";
 
 export default function RequestInstitution() {
   const { user } = useAuth();
@@ -36,7 +37,9 @@ export default function RequestInstitution() {
   };
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-background px-4 py-20 relative">
+    <>
+    <SkipToMain />
+    <main id="main-content" tabIndex="-1" className="min-h-screen flex items-center justify-center bg-background px-4 py-20 relative">
       {/* Back Button */}
       <div className="absolute top-4 left-4 z-10">
         <BackButton to="/" label="Back" />
@@ -46,9 +49,9 @@ export default function RequestInstitution() {
       </div>
 
       <form onSubmit={handleSubmit} className="w-full max-w-xl bg-card p-8 rounded-2xl shadow-lg text-card-foreground space-y-6 border border-border">
-        <h2 className="text-3xl font-bold text-foreground text-center">
+        <h1 className="text-3xl font-bold text-foreground text-center">
           Apply to Become an Institution
-        </h2>
+        </h1>
 
         <label htmlFor="institution-name" className="block text-sm font-medium">
           Institution name
@@ -122,6 +125,7 @@ export default function RequestInstitution() {
           </p>
         )}
       </form>
-    </div>
+    </main>
+    </>
   );
 }

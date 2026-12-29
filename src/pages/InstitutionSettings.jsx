@@ -72,7 +72,7 @@ export default function InstitutionSettings() {
   return (
     <InstitutionDashboardLayout>
       <div className="mx-auto max-w-xl space-y-6 rounded-xl border border-border bg-card p-6 text-card-foreground shadow-sm">
-        <h2 className="text-3xl font-bold mb-4">Institution Settings</h2>
+        <h1 className="mb-4 text-3xl font-bold">Institution Settings</h1>
 
         <div className="space-y-4">
           <label htmlFor="institution-name" className="sr-only">Institution name</label>
@@ -119,17 +119,18 @@ export default function InstitutionSettings() {
         <div className="flex gap-4 mt-6">
           <Button
             onClick={handleUpdate}
-            className="bg-[#00ADB5] hover:bg-[#00ADB5]/90 text-white flex-1"
+            className="min-h-11 flex-1"
             disabled={loading}
           >
-            {loading ? "Updating..." : "Update Profile"}
+            {loading ? "Updating…" : "Update Profile"}
           </Button>
           <Button
             onClick={handleDelete}
-            className="bg-red-600 hover:bg-red-700 text-white flex-1"
+            className="min-h-11 flex-1"
+            variant="destructive"
             disabled={loading}
           >
-            {loading ? "Deleting..." : "Delete Account"}
+            {loading ? "Deleting…" : "Delete Account"}
           </Button>
         </div>
       </div>

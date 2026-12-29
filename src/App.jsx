@@ -2,7 +2,6 @@ import {
   BrowserRouter as Router,
   Routes,
   Route,
-  Navigate,
 } from "react-router-dom";
 import "./App.css";
 import SignUp from "./pages/Signup";
@@ -14,7 +13,6 @@ import InstitutionCourse from "./pages/Submit_Course";
 import UserInfo from "./pages/UserInfo";
 import Roadmap from "./pages/Roadmap";
 import AdminDashboard from "./pages/AdminDashboard";
-import { useAuth } from "@/context/AuthContext";
 import Unauthorized from './pages/Unauthorized';
 import ProtectedRoute from "@/components/ProtectedRoute";
 import UserManagement from "./pages/UserManagement";
@@ -46,7 +44,6 @@ const stripePromise = loadStripe(STRIPE_PUBLIC_KEY);
 // console.log("Stripe Public Key:", STRIPE_PUBLIC_KEY); //Debug
 
 function App() {
-  const { user } = useAuth();
   return (
     <Router>
       <Elements stripe={stripePromise}>
@@ -54,19 +51,19 @@ function App() {
         
         <Route path="/login" element={<Login />} />
         <Route path="/signup" element={<SignUp />} />
-        <Route path="/dashboard" element={<Dashboard />} />
+        <Route path="/dashboard" element={<ProtectedRoute role="student"><Dashboard /></ProtectedRoute>} />
         <Route path="/" element={<LandingPage />} />
         {/* <Route path="*" element={<Navigate to="/" />} /> */}
         <Route path="/feedback" element={<Feedback />} />
         <Route path="/submit-course" element={<InstitutionCourse />} />
-        <Route path="/userdetails" element={<UserInfo />} />
-        <Route path="dashboard/roadmap" element={<Roadmap />} />
-        <Route path="dashboard/courses" element={<Courses />} />
-        <Route path="dashboard/analytics" element={<UserAnalytics />} />
-        <Route path="dashboard/settings" element={<Settings />} />
+        <Route path="/userdetails" element={<ProtectedRoute role="student"><UserInfo /></ProtectedRoute>} />
+        <Route path="/dashboard/roadmap" element={<ProtectedRoute role="student"><Roadmap /></ProtectedRoute>} />
+        <Route path="/dashboard/courses" element={<ProtectedRoute role="student"><Courses /></ProtectedRoute>} />
+        <Route path="/dashboard/analytics" element={<ProtectedRoute role="student"><UserAnalytics /></ProtectedRoute>} />
+        <Route path="/dashboard/settings" element={<ProtectedRoute role="student"><Settings /></ProtectedRoute>} />
         <Route path="/oauth-redirect" element={<OAuthRedirect />} />
-        <Route path="/roadmap" element={<Roadmap />} />
-        <Route path="/dashboard/career-path" element={<CareerPathFlow />} />
+        <Route path="/roadmap" element={<ProtectedRoute role="student"><Roadmap /></ProtectedRoute>} />
+        <Route path="/dashboard/career-path" element={<ProtectedRoute role="student"><CareerPathFlow /></ProtectedRoute>} />
 
 <Route
       path="/admin"
@@ -88,7 +85,7 @@ function App() {
         <Route path="/institution/settings" element={<ProtectedRoute role="institution"><InstitutionSettings /></ProtectedRoute>} />
         <Route path="institution/requests" element={<RequestInstitution />} />
         <Route path="/plans" element={<PlansPage />} />
-        <Route path="/payment-methods" element={<PaymentMethodsPage />} />
+        <Route path="/payment-methods" element={<ProtectedRoute role="student"><PaymentMethodsPage /></ProtectedRoute>} />
         <Route path="/payment-success" element={<PaymentSuccessPage />} />
         {/* Redirects */}
         

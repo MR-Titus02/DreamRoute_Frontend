@@ -1,6 +1,8 @@
-import React from "react";
 import { useNavigate } from "react-router-dom";
-import BackButton from "../components/BackButton"; // ✅ Import your BackButton
+import BackButton from "../components/BackButton";
+import ThemeToggle from "@/components/ThemeToggle";
+import SkipToMain from "@/components/SkipToMain";
+import { Button } from "@/components/ui/button";
 
 const plans = [
   {
@@ -23,7 +25,7 @@ const plans = [
   },
 ];
 
-const PlansPage = () => {
+export default function PlansPage() {
   const navigate = useNavigate();
 
   const handleSelect = (planName) => {
@@ -32,47 +34,69 @@ const PlansPage = () => {
   };
 
   return (
-    <div className="min-h-screen bg-[#1E293B] text-white flex items-center justify-center px-4 py-12 relative">
-      {/* 🔙 Back Button in top-left corner */}
-      <div className="absolute top-6 left-6 z-10">
-        <BackButton />
-      </div>
+    <>
+      <SkipToMain />
+      <main
+        id="main-content"
+        tabIndex="-1"
+        className="min-h-screen bg-background px-4 py-8 text-foreground sm:px-6 sm:py-12"
+      >
+        <div className="mx-auto max-w-6xl">
+          <div className="mb-8 flex items-center justify-between gap-4">
+            <BackButton />
+            <ThemeToggle />
+          </div>
 
-      <div className="w-full max-w-6xl">
-        <h2 className="text-4xl font-bold text-center mb-12 text-[#00ADB5]">
-          Choose Your Plan
-        </h2>
+          <header className="mb-10 text-center">
+            <h1 className="text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
+              Choose Your Plan
+            </h1>
+            <p className="mx-auto mt-3 max-w-2xl text-muted-foreground">
+              Select the level of career guidance that fits your next step.
+            </p>
+          </header>
 
-        <div className="grid md:grid-cols-3 gap-8">
-          {plans.map((plan, index) => (
-            <div
-              key={index}
-              className="bg-[#334155] text-white rounded-2xl shadow-2xl p-6 flex flex-col justify-between hover:scale-105 transition-transform duration-300 border border-[#00ADB5]/20"
-            >
-              <div>
-                <h3 className="text-xl font-semibold text-[#00C4CC]">{plan.name}</h3>
-                <p className="text-2xl font-bold mt-2">{plan.price}</p>
-                <p className="text-sm mt-2 text-[#EEEEEE99]">{plan.description}</p>
-                <ul className="mt-4 space-y-1 text-sm">
-                  {plan.features.map((feature, i) => (
-                    <li key={i} className="flex items-center gap-2">
-                      <span className="text-green-400">✔</span> {feature}
-                    </li>
-                  ))}
-                </ul>
-              </div>
-              <button
-                onClick={() => handleSelect(plan.name)}
-                className="mt-6 bg-[#00ADB5] text-[#0F172A] font-semibold py-2 rounded-xl hover:bg-[#00C4CC]"
+          <ul className="grid gap-5 md:grid-cols-3">
+            {plans.map((plan) => (
+              <li
+                key={plan.name}
+                className="flex flex-col justify-between rounded-xl border border-border bg-card p-6 text-card-foreground shadow-sm transition-shadow hover:shadow-md"
               >
-                Continue to Payment
-              </button>
-            </div>
-          ))}
+                <div>
+                  <h2 className="text-xl font-semibold">{plan.name}</h2>
+                  <p className="mt-3 text-2xl font-bold">{plan.price}</p>
+                  <p className="mt-2 text-sm text-muted-foreground">
+                    {plan.description}
+                  </p>
+                  <ul className="mt-5 space-y-3">
+                    {plan.features.map((feature) => (
+                      <li
+                        key={feature}
+                        className="flex items-start gap-2 text-sm"
+                      >
+                        <span
+                          aria-hidden="true"
+                          className="mt-0.5 text-success"
+                        >
+                          ✓
+                        </span>
+                        <span>{feature}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+                <Button
+                  type="button"
+                  onClick={() => handleSelect(plan.name)}
+                  className="mt-7 min-h-11 w-full"
+                >
+                  Select {plan.name}
+                </Button>
+              </li>
+            ))}
+          </ul>
         </div>
-      </div>
-    </div>
+      </main>
+    </>
   );
-};
-
-export default PlansPage;
+}

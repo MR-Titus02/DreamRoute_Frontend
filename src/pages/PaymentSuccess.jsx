@@ -1,35 +1,38 @@
-import React from 'react';
-import { useNavigate } from 'react-router-dom';
 import { CheckCircle } from 'lucide-react';
+import { Link } from 'react-router-dom';
+import { Button } from '@/components/ui/button';
+import ThemeToggle from '@/components/ThemeToggle';
+import SkipToMain from '@/components/SkipToMain';
 
 export default function PaymentSuccessPage() {
-  const navigate = useNavigate();
-
   return (
-    <div className="min-h-screen flex items-center justify-center bg-[#1E293B] px-4">
-      <div className="bg-[#334155] shadow-xl rounded-2xl p-8 max-w-lg w-full text-center border border-[#475569]">
-        <CheckCircle size={60} className="text-green-500 mx-auto mb-4" />
-        <h1 className="text-3xl font-bold text-[#EEEEEE] mb-2">Payment Successful!</h1>
-        <p className="text-[#cbd5e1] mb-6">
-          Thank you for your payment. Your transaction has been completed successfully.
+    <>
+      <SkipToMain />
+      <main
+        id="main-content"
+        tabIndex="-1"
+        className="min-h-screen bg-background px-4 py-8 text-foreground"
+      >
+        <div className="mx-auto flex max-w-3xl justify-end">
+          <ThemeToggle />
+        </div>
+        <div className="mx-auto mt-12 max-w-lg rounded-xl border border-border bg-card p-8 text-center text-card-foreground shadow-sm">
+        <CheckCircle size={56} aria-hidden="true" className="mx-auto mb-4 text-success" />
+        <h1 className="mb-2 text-3xl font-bold">You’re back from checkout</h1>
+        <p className="mb-6 text-muted-foreground">
+          If you completed payment, your subscription may take a moment to appear while checkout confirmation is processed.
         </p>
 
         <div className="flex flex-col sm:flex-row justify-center gap-4">
-          <button
-            onClick={() => navigate('/dashboard')}
-            className="bg-[#00ADB5] text-[#EEEEEE] px-6 py-2 rounded-xl hover:bg-[#00C4CC] transition"
-          >
-            Go to Dashboard
-          </button>
-
-          <button
-            onClick={() => navigate('/feedback')}
-            className="bg-[#393E46] text-[#EEEEEE] px-6 py-2 rounded-xl hover:bg-[#475569] transition"
-          >
-            Leave Feedback
-          </button>
+          <Button asChild>
+            <Link to="/dashboard">Go to Dashboard</Link>
+          </Button>
+          <Button asChild variant="outline">
+            <Link to="/feedback">Leave Feedback</Link>
+          </Button>
         </div>
       </div>
-    </div>
+      </main>
+    </>
   );
 }

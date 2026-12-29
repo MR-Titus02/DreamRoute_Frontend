@@ -2,6 +2,7 @@ import React, { useState } from "react";
 import api from "../api/axios";
 import BackButton from "./BackButton";
 import ThemeToggle from "./ThemeToggle";
+import SkipToMain from "./SkipToMain";
 
 function ForgotPassword() {
   const [email, setEmail] = useState("");
@@ -27,7 +28,9 @@ function ForgotPassword() {
   };
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-background text-foreground px-4 py-20 relative">
+    <>
+    <SkipToMain />
+    <main id="main-content" tabIndex="-1" className="min-h-screen flex items-center justify-center bg-background text-foreground px-4 py-20 relative">
       {/* ✅ Back Button Top-Left */}
       <div className="absolute top-4 left-4 z-10">
         <BackButton to="/login" label="Back" />
@@ -40,7 +43,7 @@ function ForgotPassword() {
         onSubmit={handleSubmit}
         className="max-w-md w-full p-6 rounded-lg bg-card border border-border shadow-xl"
       >
-        <h2 className="text-2xl font-bold mb-4 text-center">Forgot Password</h2>
+        <h1 className="text-2xl font-bold mb-4 text-center">Forgot Password</h1>
         <p className="text-sm mb-4 text-muted-foreground text-center">
           Enter your email to receive a password reset link.
         </p>
@@ -48,11 +51,13 @@ function ForgotPassword() {
         <label htmlFor="forgot-email" className="sr-only">Email address</label>
         <input
           id="forgot-email"
+          name="email"
           type="email"
           value={email}
           onChange={(e) => setEmail(e.target.value)}
           placeholder="Enter your email"
           autoComplete="email"
+          spellCheck={false}
           className="w-full px-4 py-2 rounded bg-background border border-input text-foreground placeholder:text-muted-foreground mb-3"
           required
         />
@@ -70,7 +75,8 @@ function ForgotPassword() {
         )}
         {error && <p role="alert" className="text-error mt-3 text-center">{error}</p>}
       </form>
-    </div>
+    </main>
+    </>
   );
 }
 

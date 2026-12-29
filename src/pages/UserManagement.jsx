@@ -109,10 +109,10 @@ export default function UserManagement() {
   const RoleBadge = ({ role }) => {
     const { color, label } =
       role === "admin"
-        ? { color: "bg-purple-600", label: "Admin" }
+        ? { color: "bg-error", label: "Admin" }
         : role === "institution"
-        ? { color: "bg-indigo-600", label: "Institution" }
-        : { color: "bg-green-600", label: "Student" };
+        ? { color: "bg-info", label: "Institution" }
+        : { color: "bg-success", label: "Student" };
   
     return (
       <span
@@ -126,7 +126,7 @@ export default function UserManagement() {
 
   return (
     <AdminLayout>
-      <h2 className="mb-4 text-2xl font-bold text-foreground">User Management</h2>
+      <h1 className="mb-4 text-2xl font-bold text-foreground">User Management</h1>
       {message && (
         <p role={message.startsWith("We couldn't") ? "alert" : "status"} className="mb-4 text-sm text-muted-foreground">
           {message}
@@ -135,8 +135,9 @@ export default function UserManagement() {
 
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-4">
         <Input
+          aria-label="Search users"
           placeholder="Search users..."
-          className="bg-[#3B4758] text-white sm:w-1/2"
+          className="border-input bg-background text-foreground sm:w-1/2"
           value={searchTerm}
           onChange={(e) => {
             setSearchTerm(e.target.value);
@@ -144,10 +145,10 @@ export default function UserManagement() {
           }}
         />
         <Select value={sortBy} onValueChange={setSortBy}>
-          <SelectTrigger className="w-[160px] bg-[#1E293B] text-white">
+          <SelectTrigger className="w-[160px] border-input bg-background text-foreground">
             <SelectValue placeholder="Sort by" />
           </SelectTrigger>
-          <SelectContent className="bg-[#3B4758] text-white">
+          <SelectContent className="border-border bg-popover text-popover-foreground">
             <SelectItem value="name">Sort by Name</SelectItem>
             <SelectItem value="role">Sort by Role</SelectItem>
           </SelectContent>
@@ -180,10 +181,10 @@ export default function UserManagement() {
               onValueChange={(val) => handleRoleChange(user.id, val)}
               disabled={isWorking}
             >
-              <SelectTrigger className="w-36 bg-[#1E293B] text-white">
+              <SelectTrigger className="w-36 border-input bg-background text-foreground">
                 <SelectValue placeholder="Select Role" />
               </SelectTrigger>
-              <SelectContent className="bg-[#3B4758] text-white">
+              <SelectContent className="border-border bg-popover text-popover-foreground">
                 <SelectItem value="student">Student</SelectItem>
                 <SelectItem value="admin">Admin</SelectItem>
                 <SelectItem value="institution">Institution</SelectItem>
@@ -193,7 +194,6 @@ export default function UserManagement() {
               variant="destructive"
               onClick={() => setDeleteTarget(user.id)}
               disabled={isWorking}
-              className="bg-gradient-to-r from-red-600 to-red-800 text-white px-4 py-2 rounded-lg shadow-md hover:from-red-700 hover:to-red-900 transition duration-200"
             >
               Delete
             </Button>
@@ -204,14 +204,13 @@ export default function UserManagement() {
 
     {/* Pagination Controls */}
     <div className="flex justify-between items-center mt-4">
-      <p className="text-sm text-gray-200">
+      <p className="text-sm text-muted-foreground">
         Page {Math.min(currentPage, totalPages || 1)} of {totalPages || 1}
       </p>
       <div className="flex gap-2">
         <Button
           size="sm"
           variant="outline"
-          className="text-white border-gray-400"
           disabled={currentPage === 1}
           onClick={() => setCurrentPage((prev) => prev - 1)}
         >
@@ -220,7 +219,6 @@ export default function UserManagement() {
         <Button
           size="sm"
           variant="outline"
-          className="text-white border-gray-400"
           disabled={currentPage >= totalPages || totalPages === 0}
           onClick={() => setCurrentPage((prev) => Math.min(prev + 1, totalPages))}
         >
@@ -234,7 +232,7 @@ export default function UserManagement() {
 
       {/* Delete Confirmation Modal */}
       <Dialog open={deleteTarget !== null} onOpenChange={(open) => !open && setDeleteTarget(null)}>
-        <DialogContent className="bg-[#1E293B] text-white">
+        <DialogContent className="border-border bg-popover text-popover-foreground">
           <DialogHeader>
             <DialogTitle>Confirm Deletion</DialogTitle>
             <DialogDescription>

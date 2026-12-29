@@ -167,7 +167,7 @@ export default function Settings() {
             </p>
           )}
           <Button type="submit" disabled={isSaving || !user?.id}
-          className="bg-gradient-to-r from-blue-600 to-cyan-600 text-white px-6 py-3 rounded-lg font-semibold hover:brightness-110 transition shadow-lg flex items-center space-x-2"
+          className="min-h-11 px-6"
           >
             {isSaving ? "Saving…" : "Save Changes"}
           </Button>

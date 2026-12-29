@@ -1,10 +1,12 @@
 import React, { useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import api from "../api/axios";
 import Logo from "../assets/logo.png";
 import { useAuth } from "@/context/AuthContext";
 import BackButton from "../components/BackButton"; 
 import ThemeToggle from "@/components/ThemeToggle";
+import { getOAuthUrl } from "@/api/axios";
+import SkipToMain from "@/components/SkipToMain";
 
 function Login() {
   const { login } = useAuth();
@@ -24,7 +26,11 @@ function Login() {
   };
 
   const handleGoogleLogin = () => {
-    window.location.assign(api.getUri({ url: "/auth/google" }));
+    window.location.assign(getOAuthUrl("google"));
+  };
+
+  const handleGitHubLogin = () => {
+    window.location.assign(getOAuthUrl("github"));
   };
 
   const handleSubmit = async (e) => {
@@ -53,7 +59,9 @@ function Login() {
   };
 
   return (
-    <div className="min-h-screen bg-background text-foreground flex items-center justify-center relative overflow-hidden px-4 py-20">
+    <>
+    <SkipToMain />
+    <main id="main-content" tabIndex="-1" className="min-h-screen bg-background text-foreground flex items-center justify-center relative overflow-hidden px-4 py-20">
 
       {/* Top-left back button */}
       <div className="absolute top-4 left-4 z-10">
@@ -74,10 +82,10 @@ function Login() {
       <div className="w-full max-w-md bg-card rounded-2xl p-6 shadow-xl border border-border">
         {/* Logo + Heading */}
         <div className="flex flex-col items-center mb-6">
-          <img src={Logo} alt="DreamRoute" className="w-20 h-20 mb-2 rounded-lg" />
-          <h2 className="text-2xl font-bold text-foreground text-center mb-1 font-inter">
-            Welcome Back to <span className="text-[#00ADB5]">DreamRoute</span>
-          </h2>
+          <img src={Logo} alt="DreamRoute" width="80" height="80" className="w-20 h-20 mb-2 rounded-lg" />
+          <h1 className="text-2xl font-bold text-foreground text-center mb-1 font-inter">
+            Welcome Back to <span className="text-primary">DreamRoute</span>
+          </h1>
           <p className="text-muted-foreground text-sm text-center font-inter">
             Please sign in to continue your journey
           </p>
@@ -94,6 +102,8 @@ function Login() {
               type="email"
               id="login-email"
               name="email"
+              autoComplete="email"
+              spellCheck={false}
               value={formData.email}
               onChange={handleInputChange}
               onFocus={() => setFocusedField("email")}
@@ -117,6 +127,7 @@ function Login() {
               type={showPassword ? "text" : "password"}
               id="login-password"
               name="password"
+              autoComplete="current-password"
               value={formData.password}
               onChange={handleInputChange}
               onFocus={() => setFocusedField("password")}
@@ -156,13 +167,12 @@ function Login() {
           )}
 
           <p className="text-right text-sm text-muted-foreground font-inter mt-1">
-            <button
-              type="button"
-              onClick={() => navigate("/forgot-password")}
+            <Link
+              to="/forgot-password"
               className="text-primary hover:opacity-80 font-semibold transition"
             >
               Forgot Password?
-            </button>
+            </Link>
           </p>
 
           {/* Submit */}
@@ -184,7 +194,7 @@ function Login() {
               className="flex items-center justify-center py-2 border border-border rounded-lg bg-background hover:bg-muted text-foreground transition"
               onClick={handleGoogleLogin}
             >
-              <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+              <svg aria-hidden="true" className="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
                 <path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" />
                 <path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" />
                 <path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z" />
@@ -195,10 +205,11 @@ function Login() {
 
             <button
   type="button"
-  onClick={() => window.location.href = "http://ec2-3-27-187-10.ap-southeast-2.compute.amazonaws.com:5000/auth/github"}
+  onClick={handleGitHubLogin}
   className="flex items-center justify-center gap-2 py-2 border border-border rounded-lg bg-background hover:bg-muted transition-colors text-foreground text-sm"
 >
   <svg
+    aria-hidden="true"
     className="w-5 h-5"
     viewBox="0 0 24 24"
     fill="currentColor"
@@ -217,17 +228,17 @@ function Login() {
           {/* Signup */}
           <p className="mt-4 text-center text-sm text-muted-foreground font-inter">
             Don’t have an account?{" "}
-            <button
-              type="button"
-              onClick={() => navigate("/signup")}
+            <Link
+              to="/signup"
               className="text-primary hover:opacity-80 font-semibold transition"
             >
               Sign up
-            </button>
+            </Link>
           </p>
         </form>
       </div>
-    </div>
+    </main>
+    </>
   );
 }
 

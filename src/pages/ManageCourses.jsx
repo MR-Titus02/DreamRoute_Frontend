@@ -131,20 +131,20 @@ export default function ManageCourses() {
 
   return (
     <InstitutionDashboardLayout>
-      <div className="text-white space-y-6">
+      <div className="space-y-6 text-foreground">
         {/* Header Row */}
-        <div className="flex justify-between items-center">
-          <h2 className="text-3xl font-bold">Manage Courses</h2>
+        <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-center">
+          <h1 className="text-3xl font-bold">Manage Courses</h1>
           <Dialog open={dialogOpen} onOpenChange={setDialogOpen}>
             <DialogTrigger asChild>
               <Button
-                className="bg-[#00ADB5] text-white hover:bg-[#00ADB5]/90 px-6 py-2 rounded-xl"
+                className="min-h-11 px-5"
                 onClick={openAddNew}
               >
                 + Add Course
               </Button>
             </DialogTrigger>
-            <DialogContent className="bg-[#3B4758] text-white border border-[#475569] max-w-md">
+            <DialogContent className="max-w-md border-border bg-popover text-popover-foreground">
               <DialogTitle className="mb-4 text-lg font-semibold">
                 {editingCourse ? "Edit Course" : "Add New Course"}
               </DialogTitle>
@@ -163,6 +163,7 @@ export default function ManageCourses() {
                   placeholder="Title"
                   value={formData.title}
                   required
+                  className="border-input bg-background text-foreground"
                   onChange={(e) =>
                     setFormData({ ...formData, title: e.target.value })
                   }
@@ -172,6 +173,7 @@ export default function ManageCourses() {
                   placeholder="Description"
                   value={formData.description}
                   required
+                  className="border-input bg-background text-foreground"
                   onChange={(e) =>
                     setFormData({ ...formData, description: e.target.value })
                   }
@@ -181,6 +183,7 @@ export default function ManageCourses() {
                   placeholder="Duration"
                   value={formData.duration}
                   required
+                  className="border-input bg-background text-foreground"
                   onChange={(e) =>
                     setFormData({ ...formData, duration: e.target.value })
                   }
@@ -192,6 +195,7 @@ export default function ManageCourses() {
                   min="0"
                   value={formData.price}
                   required
+                  className="border-input bg-background text-foreground"
                   onChange={(e) =>
                     setFormData({ ...formData, price: e.target.value })
                   }
@@ -200,14 +204,14 @@ export default function ManageCourses() {
                   <Button
                     type="submit"
                     disabled={isWorking}
-                    className="bg-[#00ADB5] text-white flex-1"
+                    className="min-h-11 flex-1"
                   >
                     {isWorking ? "Saving…" : editingCourse ? "Update" : "Create"}
                   </Button>
                   <DialogClose asChild>
                     <Button
                       variant="outline"
-                      className="border border-gray-400 text-white flex-1"
+                      className="min-h-11 flex-1"
                       onClick={() => {
                         setEditingCourse(null);
                         setFormData({
@@ -253,9 +257,9 @@ export default function ManageCourses() {
                 className="space-y-3 rounded-xl border border-border bg-card p-5 text-card-foreground shadow-sm"
               >
                 <div>
-                  <h4 className="text-xl font-semibold text-foreground">
+                  <h2 className="text-xl font-semibold text-foreground">
                     {course.title || "Untitled Course"}
-                  </h4>
+                  </h2>
                   <p className="text-sm text-muted-foreground">
                     {course.description?.trim() || "No description provided."}
                   </p>

@@ -1,27 +1,29 @@
-import React from 'react';
-import { useNavigate } from 'react-router-dom';
 import { Button } from '@/components/ui/button';
 import { ShieldAlert } from 'lucide-react';
+import { Link } from 'react-router-dom';
+import ThemeToggle from '@/components/ThemeToggle';
+import SkipToMain from '@/components/SkipToMain';
 
 const Unauthorized = () => {
-  const navigate = useNavigate();
-
   return (
-    <div className="min-h-screen flex flex-col items-center justify-center bg-[#1E2632] text-white px-4">
-      <div className="bg-[#3B4758] rounded-2xl shadow-2xl p-10 max-w-md text-center">
-        <ShieldAlert className="w-16 h-16 mx-auto text-red-500 mb-4" />
-        <h1 className="text-3xl font-bold mb-2">Access Denied</h1>
-        <p className="text-sm text-gray-300 mb-6">
+    <>
+    <SkipToMain />
+    <main id="main-content" tabIndex="-1" className="min-h-screen bg-background px-4 py-8 text-foreground">
+      <div className="mx-auto flex max-w-3xl justify-end">
+        <ThemeToggle />
+      </div>
+      <div className="mx-auto mt-12 max-w-md rounded-xl border border-border bg-card p-8 text-center text-card-foreground shadow-sm">
+        <ShieldAlert aria-hidden="true" className="mx-auto mb-4 h-14 w-14 text-error" />
+        <h1 className="mb-2 text-3xl font-bold">Access denied</h1>
+        <p className="mb-6 text-sm text-muted-foreground">
           You don't have permission to view this page. Please check your role or try logging in again.
         </p>
-        <Button
-          className="w-full bg-red-600 hover:bg-red-700 transition-all"
-          onClick={() => navigate('/')}
-        >
-          Go Back Home
+        <Button asChild className="w-full">
+          <Link to="/">Go Back Home</Link>
         </Button>
       </div>
-    </div>
+    </main>
+    </>
   );
 };
 

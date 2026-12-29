@@ -174,7 +174,7 @@ export default function CourseManagement() {
 
   return (
     <AdminLayout>
-      <h2 className="mb-6 text-3xl font-bold text-foreground">Course Management</h2>
+      <h1 className="mb-6 text-3xl font-bold text-foreground">Course Management</h1>
       {message && (
         <p role={message.startsWith("We couldn't") ? "alert" : "status"} className="mb-4 text-sm text-muted-foreground">
           {message}
@@ -182,27 +182,30 @@ export default function CourseManagement() {
       )}
 
       {user?.role === "admin" && (
-        <Card className="bg-[#3B4758] p-6 mb-6 text-white">
+        <Card className="mb-6 bg-card p-6 text-card-foreground">
           <CardTitle className="mb-4">Create New Course</CardTitle>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <Input
+              aria-label="Course title"
               placeholder="Title *"
               value={newCourse.title}
               onChange={(e) => setNewCourse({ ...newCourse, title: e.target.value })}
-              className="bg-[#1E293B] text-white border-gray-500"
+              className="border-input bg-background text-foreground"
             />
             <Input
+              aria-label="Course duration"
               placeholder="Duration (e.g., 8 weeks)"
               value={newCourse.duration}
               onChange={(e) => setNewCourse({ ...newCourse, duration: e.target.value })}
-              className="bg-[#1E293B] text-white border-gray-500"
+              className="border-input bg-background text-foreground"
             />
             <Input
+              aria-label="Course price"
               placeholder="Price (e.g., 199.99)"
               type="number"
               value={newCourse.price}
               onChange={(e) => setNewCourse({ ...newCourse, price: e.target.value })}
-              className="bg-[#1E293B] text-white border-gray-500"
+              className="border-input bg-background text-foreground"
             />
             <Select
               value={newCourse.institution_id !== null ? String(newCourse.institution_id) : ""}
@@ -210,33 +213,34 @@ export default function CourseManagement() {
                 setNewCourse({ ...newCourse, institution_id: Number(val) })
               }
             >
-              <SelectTrigger className="bg-[#1E293B] text-white border-gray-500">
+              <SelectTrigger aria-label="Institution" className="border-input bg-background text-foreground">
                 {newCourse.institution_id
                   ? getInstitutionName(newCourse.institution_id)
                   : "Select Institution *"}
               </SelectTrigger>
-              <SelectContent className="bg-[#3B4758] text-white">
+              <SelectContent className="border-border bg-popover text-popover-foreground">
                 {institutions.map((inst) => (
-                  <SelectItem key={inst.id} value={inst.id.toString()} className="text-white">
+                  <SelectItem key={inst.id} value={inst.id.toString()}>
                     {inst.name}
                   </SelectItem>
                 ))}
               </SelectContent>
             </Select>
             <Input
+              aria-label="Course description"
               placeholder="Description *"
               value={newCourse.description}
               onChange={(e) => setNewCourse({ ...newCourse, description: e.target.value })}
-              className="bg-[#1E293B] text-white border-gray-500"
+              className="border-input bg-background text-foreground"
             />
             <Select
               onValueChange={(val) => setNewCourse({ ...newCourse, status: val })}
               value={newCourse.status}
             >
-              <SelectTrigger className="bg-[#1E293B] text-white border-gray-500">
+              <SelectTrigger aria-label="Course status" className="border-input bg-background text-foreground">
                 {newCourse.status.charAt(0).toUpperCase() + newCourse.status.slice(1)}
               </SelectTrigger>
-              <SelectContent className="bg-[#3B4758] text-white">
+              <SelectContent className="border-border bg-popover text-popover-foreground">
                 <SelectItem value="approved">Approved</SelectItem>
                 <SelectItem value="pending">Pending</SelectItem>
               </SelectContent>
@@ -244,7 +248,7 @@ export default function CourseManagement() {
           </div>
 
           <Button
-            className={`mt-4 w-full bg-gradient-to-r from-[#00ADB5] to-[#00C4CC] hover:from-[#00C4CC] hover:to-[#00ADB5] text-white font-bold py-1 px-4 rounded-lg transition-all duration-300 transform hover:scale-[1.02] hover:shadow-xl hover:shadow-[#00ADB5]/30 focus:outline-none focus:ring-4 focus:ring-[#00ADB5]/50 font-inter
+            className={`mt-4 w-full font-semibold
             ${
               !newCourse.title.trim() ||
               !newCourse.description.trim() ||
@@ -264,21 +268,22 @@ export default function CourseManagement() {
       )}
 
       {/* Filters */}
-      <div className="flex gap-4 mb-6">
+      <div className="mb-6 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
         <Input
+          aria-label="Search courses by title"
           placeholder="Search by title..."
           value={titleFilter}
           onChange={(e) => {
             setTitleFilter(e.target.value);
             setCurrentPage(1);
           }}
-          className="bg-[#1E293B] text-white border-gray-500"
+          className="border-input bg-background text-foreground sm:max-w-sm"
         />
         <Select onValueChange={setStatusFilter} defaultValue="all">
-          <SelectTrigger className="w-48 bg-[#1E293B] text-white border-gray-500">
+          <SelectTrigger aria-label="Filter by status" className="w-full border-input bg-background text-foreground sm:w-48">
             {statusFilter === "all" ? "All Statuses" : statusFilter.charAt(0).toUpperCase() + statusFilter.slice(1)}
           </SelectTrigger>
-          <SelectContent className="bg-[#3B4758] text-white">
+          <SelectContent className="border-border bg-popover text-popover-foreground">
             <SelectItem value="all">All</SelectItem>
             <SelectItem value="pending">Pending</SelectItem>
             <SelectItem value="approved">Approved</SelectItem>
@@ -286,10 +291,10 @@ export default function CourseManagement() {
           </SelectContent>
         </Select>
         <Select onValueChange={setSortBy} defaultValue="default">
-          <SelectTrigger className="w-48 bg-[#1E293B] text-white border-gray-500">
+          <SelectTrigger aria-label="Sort courses" className="w-full border-input bg-background text-foreground sm:w-48">
             Sort by
           </SelectTrigger>
-          <SelectContent className="bg-[#3B4758] text-white">
+          <SelectContent className="border-border bg-popover text-popover-foreground">
             <SelectItem value="default">Default</SelectItem>
             <SelectItem value="title-asc">Title A-Z</SelectItem>
             <SelectItem value="title-desc">Title Z-A</SelectItem>
@@ -298,7 +303,7 @@ export default function CourseManagement() {
       </div>
 
       {/* Courses Table */}
-      <Card className="bg-[#3B4758] shadow-lg text-white">
+      <Card className="bg-card text-card-foreground shadow-sm">
         <CardHeader>
           <CardTitle>All Courses</CardTitle>
         </CardHeader>
@@ -308,7 +313,7 @@ export default function CourseManagement() {
           ) : (
           <div className="overflow-x-auto">
           <table className="w-full min-w-[640px] text-left">
-            <thead className="text-gray-300">
+            <thead className="text-muted-foreground">
               <tr>
                 <th className="py-2">Title</th>
                 <th>Institution</th>
@@ -319,20 +324,20 @@ export default function CourseManagement() {
             <tbody>
               {currentCourses.length === 0 && (
                 <tr>
-                  <td colSpan="4" className="text-center py-4 text-gray-400">
+                  <td colSpan="4" className="py-4 text-center text-muted-foreground">
                     No courses found.
                   </td>
                 </tr>
               )}
               {currentCourses.map((course) => (
-                <tr key={course.id} className="border-t border-gray-600">
-                  <td className="py-2 text-white">{course.title}</td>
+                <tr key={course.id} className="border-t border-border">
+                  <td className="py-2 text-foreground">{course.title}</td>
                   <td>
-                    <Badge className="bg-blue-600 text-white">
+                    <Badge className="bg-accent text-accent-foreground">
                       {getInstitutionName(course.institution_id)}
                     </Badge>
                   </td>
-                  <td className="text-white">{course.status}</td>
+                  <td className="text-foreground">{course.status}</td>
                   <td className="space-x-2 text-center">
                     {course.status === "pending" && user?.role === "admin" && (
                       <>
@@ -343,15 +348,15 @@ export default function CourseManagement() {
                     <Dialog open={confirmDeleteId === course.id} onOpenChange={() => setConfirmDeleteId(null)}>
                       <DialogTrigger asChild>
                         <Button
-                         className="bg-gradient-to-r from-red-600 to-red-800 text-white px-4 py-2 rounded-lg shadow-md hover:from-red-700 hover:to-red-900 transition duration-200"
+                         variant="destructive"
                          onClick={() => setConfirmDeleteId(course.id)}
                          disabled={isWorking}>
                           Delete
                         </Button>
                       </DialogTrigger>
-                      <DialogContent className="bg-[#1E293B] text-white border border-gray-500">
-                        <DialogTitle className="text-white">Confirm Delete</DialogTitle>
-                        <DialogDescription className="text-gray-300">
+                      <DialogContent className="border-border bg-popover text-popover-foreground">
+                        <DialogTitle>Confirm Delete</DialogTitle>
+                        <DialogDescription className="text-muted-foreground">
                           Are you sure you want to delete the course "{course.title}"?
                         </DialogDescription>
                         <DialogFooter className="mt-4">
@@ -373,19 +378,17 @@ export default function CourseManagement() {
             <Button
               size="sm"
               variant="outline"
-              className="text-white border-gray-400"
               disabled={currentPage === 1}
               onClick={() => setCurrentPage((prev) => Math.max(prev - 1, 1))}
             >
               Prev
             </Button>
-            <span className="text-gray-200">
+            <span className="text-muted-foreground">
               Page {currentPage} of {totalPages || 1}
             </span>
             <Button
               size="sm"
               variant="outline"
-              className="text-white border-gray-400"
               disabled={currentPage === totalPages || totalPages === 0}
               onClick={() => setCurrentPage((prev) => Math.min(prev + 1, totalPages))}
             >

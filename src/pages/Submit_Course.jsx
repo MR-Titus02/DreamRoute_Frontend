@@ -1,9 +1,10 @@
 import React, { useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { Link } from "react-router-dom";
 import Logo from "../assets/logo.png";
+import ThemeToggle from "@/components/ThemeToggle";
+import SkipToMain from "@/components/SkipToMain";
 
 const InstitutionCourse = () => {
-  const navigate = useNavigate();
   const [formData, setFormData] = useState({
     courseName: "",
     description: "",
@@ -65,34 +66,36 @@ const InstitutionCourse = () => {
   ];
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-[#222831] via-[#393E46] to-[#222831] text-white flex flex-col">
+    <div className="min-h-screen bg-background text-foreground flex flex-col">
+      <SkipToMain />
       {/* Header */}
-      <header className="flex justify-between items-center px-4 border-b border-white/10 bg-black/10 backdrop-blur-sm">
+      <header className="flex justify-between items-center px-4 border-b border-border bg-card">
         <div className="flex items-center space-x-2">
-          <img src={Logo} alt="DreamRoute Logo" className="w-14 h-14 rounded shadow" />
-          <h1 className="text-xl font-extrabold">DreamRoute</h1>
+          <img src={Logo} alt="" width="56" height="56" className="w-14 h-14 rounded" />
+          <span className="text-xl font-extrabold">DreamRoute</span>
         </div>
-        <button
-          onClick={() => navigate("/dashboard")}
-          className="text-white/80 hover:text-white text-sm transition"
-        >
-          Back to Dashboard
-        </button>
+        <div className="flex items-center gap-3">
+          <ThemeToggle />
+          <Link to="/dashboard" className="text-muted-foreground hover:text-foreground text-sm transition-colors">
+            Back to Dashboard
+          </Link>
+        </div>
       </header>
 
       {/* Main Content */}
-      <main className="flex-grow p-6 flex justify-center items-center">
-        <div className="w-full max-w-2xl bg-white/10 backdrop-blur-xl rounded-2xl p-4 border border-white/20 shadow-xl">
-          <h2 className="text-2xl font-bold text-center ">Request to Add a Course</h2>
-          <p className="text-center text-sm text-white/70 mb-1">
+      <main id="main-content" tabIndex="-1" className="flex-grow p-6 flex justify-center items-center">
+        <div className="w-full max-w-2xl bg-card rounded-xl p-4 border border-border shadow-sm">
+          <h1 className="text-2xl font-bold text-center">Request to Add a Course</h1>
+          <p className="text-center text-sm text-muted-foreground mb-1">
             Course submission is not connected to the service yet. This form does not save or send course details.
           </p>
 
           <form onSubmit={handleSubmit} className="space-y-4">
             {/* Course Name */}
             <div>
-              <label className="text-sm text-white/80 block mb-1">Course Name</label>
+              <label htmlFor="course-name" className="text-sm block mb-1">Course Name</label>
               <input
+                id="course-name"
                 name="courseName"
                 value={formData.courseName}
                 onChange={handleChange}
@@ -100,18 +103,19 @@ const InstitutionCourse = () => {
                 onBlur={() => setFocused("")}
                 placeholder="e.g. Full Stack Web Development"
                 required
-                className={`w-full px-4 py-2 rounded-lg border bg-white/5 placeholder-white/50 text-white transition-all ${
+                className={`w-full px-4 py-2 rounded-lg border bg-background placeholder:text-muted-foreground text-foreground transition-colors ${
                   focused === "courseName"
-                    ? "border-[#00ADB5] shadow shadow-[#00ADB5]/30"
-                    : "border-white/20 hover:border-white/40"
+                    ? "border-ring"
+                    : "border-input hover:border-ring"
                 }`}
               />
             </div>
 
             {/* Description */}
             <div>
-              <label className="text-sm text-white/80 block mb-1">Course Description</label>
+              <label htmlFor="course-description" className="text-sm block mb-1">Course Description</label>
               <textarea
+                id="course-description"
                 name="description"
                 value={formData.description}
                 onChange={handleChange}
@@ -119,10 +123,10 @@ const InstitutionCourse = () => {
                 onBlur={() => setFocused("")}
                 placeholder="Explain what this course covers"
                 required
-                className={`w-full px-4 py-2 rounded-lg border bg-white/5 placeholder-white/50 text-white h-20 resize-none transition-all ${
+                className={`w-full px-4 py-2 rounded-lg border bg-background placeholder:text-muted-foreground text-foreground h-20 resize-none transition-colors ${
                   focused === "description"
-                    ? "border-[#00ADB5] shadow shadow-[#00ADB5]/30"
-                    : "border-white/20 hover:border-white/40"
+                    ? "border-ring"
+                    : "border-input hover:border-ring"
                 }`}
               />
             </div>
@@ -130,13 +134,14 @@ const InstitutionCourse = () => {
             {/* Category + Price */}
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               <div>
-                <label className="text-sm text-white/80 block mb-1">Category</label>
+                <label htmlFor="course-category" className="text-sm block mb-1">Category</label>
                 <select
+                  id="course-category"
                   name="category"
                   value={formData.category}
                   onChange={handleChange}
                   required
-                  className="w-full px-4 py-2 rounded-lg bg-[#1F2D3D] text-white placeholder-white/40 border border-white/20 focus:outline-none focus:ring-2 focus:ring-[#00ADB5]"
+                  className="w-full h-10 rounded-md border border-input bg-background px-3 text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
 
 
                 >
@@ -150,13 +155,14 @@ const InstitutionCourse = () => {
               </div>
 
               <div>
-                <label className="text-sm text-white/80 block mb-1">Price</label>
+                <label htmlFor="course-price" className="text-sm block mb-1">Price</label>
                 <select
+                  id="course-price"
                   name="price"
                   value={formData.price}
                   onChange={handleChange}
                   required
-                  className="w-full px-4 py-2 rounded-lg bg-[#1F2D3D] text-white border border-white/20 focus:outline-none focus:ring-2 focus:ring-[#00ADB5]"
+                  className="w-full h-10 rounded-md border border-input bg-background px-3 text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
 
                 >
                   <option value="">Select Price</option>
@@ -172,12 +178,13 @@ const InstitutionCourse = () => {
             {/* Difficulty + Duration + Mode */}
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
               <div>
-                <label className="text-sm text-white/80 block mb-1">Difficulty</label>
+                <label htmlFor="course-difficulty" className="text-sm block mb-1">Difficulty</label>
                 <select
+                  id="course-difficulty"
                   name="difficulty"
                   value={formData.difficulty}
                   onChange={handleChange}
-                  className="w-full px-4 py-2 rounded-lg bg-[#1F2D3D] text-white border border-white/20 focus:outline-none focus:ring-2 focus:ring-[#00ADB5]"
+                  className="w-full h-10 rounded-md border border-input bg-background px-3 text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
 
                 >
                   <option>Beginner</option>
@@ -187,24 +194,26 @@ const InstitutionCourse = () => {
               </div>
 
               <div>
-                <label className="text-sm text-white/80 block mb-1">Duration</label>
+                <label htmlFor="course-duration" className="text-sm block mb-1">Duration</label>
                 <input
+                  id="course-duration"
                   name="duration"
                   value={formData.duration}
                   onChange={handleChange}
                   placeholder="e.g. 6 weeks"
-                  className="w-full px-4 py-2 rounded-lg bg-[#1F2D3D] text-white border border-white/20 focus:outline-none focus:ring-2 focus:ring-[#00ADB5]"
+                  className="w-full h-10 rounded-md border border-input bg-background px-3 text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
 
                 />
               </div>
 
               <div>
-                <label className="text-sm text-white/80 block mb-1">Mode</label>
+                <label htmlFor="course-mode" className="text-sm block mb-1">Mode</label>
                 <select
+                  id="course-mode"
                   name="mode"
                   value={formData.mode}
                   onChange={handleChange}
-                  className="w-full px-4 py-2 rounded-lg bg-[#1F2D3D] text-white border border-white/20 focus:outline-none focus:ring-2 focus:ring-[#00ADB5]"
+                  className="w-full h-10 rounded-md border border-input bg-background px-3 text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
 
                 >
                   <option>Online</option>
@@ -216,26 +225,28 @@ const InstitutionCourse = () => {
 
             {/* Course Link (optional) */}
             <div>
-              <label className="text-sm text-white/80 block mb-1">Course Link (optional)</label>
+              <label htmlFor="course-link" className="text-sm block mb-1">Course Link (optional)</label>
               <input
+                id="course-link"
                 name="link"
+                type="url"
                 value={formData.link}
                 onChange={handleChange}
-                placeholder="e.g. https://..."
-                className="w-full px-4 py-2 rounded-lg bg-white/5 text-white placeholder-white/50 border border-white/20"
+                placeholder="https://example.com/course"
+                className="w-full h-10 rounded-md border border-input bg-background px-3 text-foreground placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
               />
             </div>
 
             {/* Submit */}
             <button
               type="submit"
-              className="w-full bg-gradient-to-r from-[#00ADB5] to-[#00C4CC] text-white font-semibold py-2 rounded-lg hover:from-[#00C4CC] hover:to-[#00ADB5] transition-all hover:shadow-lg hover:scale-[1.01]"
+              className="w-full min-h-11 rounded-md bg-primary text-primary-foreground font-semibold transition-colors hover:bg-primary/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
             >
               Preview Course Details
             </button>
 
             {submissionNotice && (
-              <p role="status" className="mt-2 text-center text-amber-200">
+              <p role="status" className="mt-2 text-center text-warning">
                 {submissionNotice}
               </p>
             )}
@@ -244,8 +255,8 @@ const InstitutionCourse = () => {
       </main>
 
       {/* Footer */}
-      <footer className="text-center text-gray-400 py-4 text-sm border-t border-white/10 bg-black/10 backdrop-blur-sm">
-        © 2025 DreamRoute. All rights reserved.
+      <footer className="text-center text-muted-foreground py-4 text-sm border-t border-border bg-card">
+        © {new Date().getFullYear()} DreamRoute
       </footer>
     </div>
   );

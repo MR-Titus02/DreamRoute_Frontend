@@ -3,6 +3,9 @@ import { loadStripe } from '@stripe/stripe-js';
 import { Button } from '@/components/ui/button';
 import { useAuth } from '@/context/AuthContext';
 import api from '@/api/axios';
+import { Link } from 'react-router-dom';
+import ThemeToggle from '@/components/ThemeToggle';
+import SkipToMain from '@/components/SkipToMain';
 
 const stripePromise = import.meta.env.VITE_STRIPE_PUBLIC_KEY
   ? loadStripe(import.meta.env.VITE_STRIPE_PUBLIC_KEY)
@@ -61,16 +64,25 @@ export default function PaymentMethodsPage() {
 };
 
   return (
-    <div className="max-w-lg mx-auto mt-10 p-6 rounded-2xl shadow-xl bg-white dark:bg-[#1E293B]">
-      <h2 className="text-2xl font-bold mb-6 text-center text-[#00ADB5]">Subscribe to a Plan</h2>
+    <>
+    <SkipToMain />
+    <main id="main-content" tabIndex="-1" className="min-h-screen bg-background px-4 py-10 text-foreground sm:py-16">
+      <div className="mx-auto max-w-lg rounded-xl border border-border bg-card p-6 text-card-foreground shadow-sm sm:p-8">
+      <div className="mb-8 flex items-center justify-between gap-4">
+        <Link to="/plans" className="text-sm font-medium text-primary underline-offset-4 hover:underline">
+          Back to plans
+        </Link>
+        <ThemeToggle />
+      </div>
+      <h1 className="mb-6 text-center text-2xl font-bold text-foreground">Subscribe to a Plan</h1>
 
       <div className="mb-4">
-        <label htmlFor="payment-plan" className="block text-sm font-semibold mb-2 text-gray-700 dark:text-gray-300">
+        <label htmlFor="payment-plan" className="mb-2 block text-sm font-semibold text-foreground">
           Select a Plan
         </label>
         <select
           id="payment-plan"
-          className="w-full p-2 border rounded bg-white dark:bg-[#334155] dark:text-white"
+          className="h-11 w-full rounded-md border border-input bg-background px-3 text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
           value={plan}
           onChange={(e) => setPlan(e.target.value)}
         >
@@ -81,7 +93,7 @@ export default function PaymentMethodsPage() {
       </div>
 
       {error && (
-        <div role="alert" className="mb-4 text-sm text-red-500 bg-red-100 dark:bg-red-900 dark:text-red-300 p-2 rounded">
+        <div role="alert" className="mb-4 rounded-md border border-error/30 bg-destructive/10 p-3 text-sm text-error">
           {error}
         </div>
       )}
@@ -95,10 +107,12 @@ export default function PaymentMethodsPage() {
       <Button
         disabled={loading || plan === 'basic' || !import.meta.env.VITE_STRIPE_PUBLIC_KEY}
         onClick={plan === 'basic' ? () => setError('The Basic plan is free and does not require checkout.') : handleSubscribe}
-        className="w-full bg-[#00ADB5] hover:bg-[#00c4cc] text-white text-lg"
+        className="min-h-11 w-full text-base"
       >
-        {loading ? 'Redirecting to Stripe...' : `Subscribe to ${plan.charAt(0).toUpperCase() + plan.slice(1)}`}
+        {loading ? 'Redirecting to Stripe…' : `Subscribe to ${plan.charAt(0).toUpperCase() + plan.slice(1)}`}
       </Button>
-    </div>
+      </div>
+    </main>
+    </>
   );
 }

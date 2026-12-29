@@ -8,6 +8,7 @@ import api from "../api/axios";
 import { useAuth } from "@/context/AuthContext";
 import BackButton from "../components/BackButton"; 
 import ThemeToggle from "@/components/ThemeToggle";
+import SkipToMain from "@/components/SkipToMain";
 
 const UserInfo = () => {
   const [step, setStep] = useState(1);
@@ -58,16 +59,19 @@ const UserInfo = () => {
 
   if (loading) {
     return (
-      <div className="min-h-screen flex flex-col items-center justify-center bg-background text-foreground px-4">
+      <main id="main-content" tabIndex="-1" className="min-h-screen flex flex-col items-center justify-center bg-background text-foreground px-4">
+        <h1 className="sr-only">Set up your career profile</h1>
         <div className="animate-spin rounded-full h-16 w-16 border-t-4 border-b-4 border-[#00ADB5] mb-6"></div>
         <p className="text-xl font-semibold">Generating your personalized roadmap...</p>
         <p className="text-sm text-muted-foreground mt-2">Hang tight! This may take a few seconds.</p>
-      </div>
+      </main>
     );
   }
 
   return (
-    <div className="min-h-screen bg-background text-foreground p-6 flex items-center justify-center">
+    <>
+    <SkipToMain />
+    <main id="main-content" tabIndex="-1" className="min-h-screen bg-background text-foreground p-6 flex items-center justify-center">
       {/* Top-left back button */}
       <div className="absolute top-4 left-4 z-10">
         <BackButton to={-1} label="Back" />
@@ -76,6 +80,7 @@ const UserInfo = () => {
         <ThemeToggle />
       </div>
       <div className="w-full max-w-2xl bg-card border border-border p-8 rounded-2xl shadow-xl">
+        <h1 className="sr-only">Set up your career profile</h1>
         <div className="mb-4 text-center text-muted-foreground text-sm" aria-live="polite">Step {step} of 3</div>
         <div
           className="w-full bg-muted rounded-full h-2 mb-6"
@@ -96,7 +101,8 @@ const UserInfo = () => {
         {step === 3 && <Step3SkillsExperience onNext={handleNext} onBack={handlePrev} initialValues={formData} />}
 
       </div>
-    </div>
+    </main>
+    </>
   );
 };
 

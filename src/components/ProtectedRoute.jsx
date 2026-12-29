@@ -6,7 +6,14 @@ const ProtectedRoute = ({ children, role }) => {
   const { user, token, loading } = useAuth();
 
   if (loading) {
-    return <div className="text-white p-6">Loading...</div>;
+    return (
+      <div
+        role="status"
+        className="flex min-h-screen items-center justify-center bg-background p-6 text-foreground"
+      >
+        Loading your workspace…
+      </div>
+    );
   }
 
   if (!token || !user) {

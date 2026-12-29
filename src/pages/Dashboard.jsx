@@ -169,6 +169,7 @@ export default function DashboardPage() {
   if (loading) {
     return (
       <DashboardLayout>
+        <h1 className="mb-6 text-3xl font-bold text-foreground">Your dashboard</h1>
         <div role="status" className="rounded-lg border border-border bg-card p-6 text-muted-foreground">
           Loading your dashboard…
         </div>
